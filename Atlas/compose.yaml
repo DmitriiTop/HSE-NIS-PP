@@ -1,0 +1,28 @@
+x-node: &node
+  build: .
+  environment:
+    ROLE: node
+    NODE_KEY: ${NODE_KEY:-atlas-local-demo}
+services:
+  gateway:
+    build: .
+    ports: ["127.0.0.1:8080:8080"]
+    environment:
+      NODE_KEY: ${NODE_KEY:-atlas-local-demo}
+      NODES: http://node1:8080,http://node2:8080,http://node3:8080
+    depends_on: [node1, node2, node3]
+    volumes: [catalog:/data]
+  node1:
+    <<: *node
+    volumes: [disk1:/data]
+  node2:
+    <<: *node
+    volumes: [disk2:/data]
+  node3:
+    <<: *node
+    volumes: [disk3:/data]
+volumes:
+  catalog:
+  disk1:
+  disk2:
+  disk3:

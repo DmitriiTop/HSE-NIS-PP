@@ -1,0 +1,17 @@
+=== RUN   TestSingleFailureAndDedup
+    atlas_test.go:110: 2 MiB + 3 bytes, 2 unique blocks, 3/3 single-node failures survived
+--- PASS: TestSingleFailureAndDedup (1.53s)
+=== RUN   TestCorruptionAndRepair
+--- PASS: TestCorruptionAndRepair (1.33s)
+=== RUN   TestResumeAfterRestartAndQuorum
+--- PASS: TestResumeAfterRestartAndQuorum (2.68s)
+=== RUN   TestAccessVersionsTrash
+--- PASS: TestAccessVersionsTrash (2.68s)
+=== RUN   TestNoValidCopy
+--- PASS: TestNoValidCopy (1.32s)
+=== RUN   TestBlockMapAndEmptyFile
+--- PASS: TestBlockMapAndEmptyFile (1.33s)
+=== RUN   TestConcurrentBlockCommit
+--- PASS: TestConcurrentBlockCommit (1.34s)
+PASS
+ok  	atlas	13.582s
